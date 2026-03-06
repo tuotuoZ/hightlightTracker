@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bball-tracker"
+version = "0.1.0"
+description = "Offline basketball shot statistics tracker from video"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.3",
+    "torchvision",
+    "ultralytics>=8.2",
+    "boxmot>=10.0",
+    "opencv-python>=4.9",
+    "numpy",
+    "click>=8.1",
+    "pydantic>=2",
+]
+
+[project.optional-dependencies]
+rfdetr = ["rfdetr"]
+gui = ["PySide6>=6.7"]
+tensorrt = ["tensorrt", "onnxruntime-gpu"]
+dev = ["ruff", "mypy", "pytest", "pytest-cov"]
+
+[project.scripts]
+bball-tracker = "bball_tracker.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bball_tracker"]
+
+[tool.ruff]
+src = ["src"]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
